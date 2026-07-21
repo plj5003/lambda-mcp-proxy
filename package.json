@@ -20,5 +20,11 @@
   "license": "MIT",
   "engines": {
     "node": ">=18.0.0"
-  }
+  },
+  "preferGlobal": true,
+  "files": [
+    "mcp-lambda-proxy.js",
+    "servers.example.json",
+    "README.md"
+  ]
 }

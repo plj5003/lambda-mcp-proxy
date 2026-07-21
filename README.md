@@ -22,11 +22,25 @@ Serverless MCP endpoints deployed as Lambda Function URLs are clean and cheap, b
 
 ## Install
 
+### Option A: clone + global install (recommended for sharing across machines)
+
+```bash
+git clone https://github.com/plj5003/lambda-mcp-proxy.git
+cd lambda-mcp-proxy
+npm install -g .
+cp servers.example.json servers.json
+# Edit servers.json to match your Lambda function names and regions
+```
+
+This puts `mcp-lambda-proxy` on PATH. Then the opencode config only needs a path to `servers.json`, not the repo path.
+
+### Option B: run from clone without installing
+
 ```bash
 git clone https://github.com/plj5003/lambda-mcp-proxy.git
 cd lambda-mcp-proxy
 cp servers.example.json servers.json
-# Edit servers.json to match your Lambda function names and regions
+node mcp-lambda-proxy.js servers.json --list-servers
 ```
 
 ## opencode config
@@ -36,9 +50,12 @@ Add a single local MCP server entry:
 ```jsonc
 {
   "mcp": {
-    "cloud-mcp-suite": {
+    "cloud-mcps": {
       "type": "local",
-      "command": ["node", "/absolute/path/to/lambda-mcp-proxy/mcp-lambda-proxy.js", "/absolute/path/to/lambda-mcp-proxy/servers.json"],
+      // If globally installed:
+      "command": ["mcp-lambda-proxy", "/home/username/lambda-mcp-proxy/servers.json"],
+      // OR if running from clone:
+      // "command": ["node", "/home/username/lambda-mcp-proxy/mcp-lambda-proxy.js", "/home/username/lambda-mcp-proxy/servers.json"],
       "enabled": true
     }
   }
