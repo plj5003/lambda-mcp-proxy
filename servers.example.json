@@ -1,0 +1,37 @@
+[
+  {
+    "name": "gws",
+    "functionName": "mcp-gws",
+    "region": "us-east-1"
+  },
+  {
+    "name": "jina",
+    "functionName": "mcp-jina",
+    "region": "us-east-1"
+  },
+  {
+    "name": "sequential_thinking",
+    "functionName": "mcp-sequential-thinking",
+    "region": "us-east-1"
+  },
+  {
+    "name": "context7",
+    "functionName": "mcp-context7",
+    "region": "us-east-1"
+  },
+  {
+    "name": "ebay",
+    "functionName": "mcp-ebay",
+    "region": "us-east-1"
+  },
+  {
+    "name": "fourget",
+    "functionName": "mcp-fourget",
+    "region": "us-east-1"
+  },
+  {
+    "name": "github",
+    "functionName": "mcp-github",
+    "region": "us-east-1"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "name": "lambda-mcp-proxy",
+  "version": "0.1.0",
+  "description": "Zero-dependency stdio MCP proxy for AWS Lambda functions (bypasses public Function URL SCP blocks by using aws-cli signed invocation)",
+  "bin": {
+    "mcp-lambda-proxy": "./mcp-lambda-proxy.js"
+  },
+  "main": "mcp-lambda-proxy.js",
+  "scripts": {
+    "list-servers": "node mcp-lambda-proxy.js servers.json --list-servers",
+    "test": "node -e \"require('./mcp-lambda-proxy.js')\""
+  },
+  "keywords": [
+    "mcp",
+    "aws",
+    "lambda",
+    "opencode"
+  ],
+  "author": "plj5003",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
