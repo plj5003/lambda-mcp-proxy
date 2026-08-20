@@ -292,6 +292,37 @@ The machine running `mcp-lambda-proxy` must be able to call `aws lambda invoke` 
 
 ---
 
+## HTTP bridge (network access for LiteLLM / remote MCP clients)
+
+The stdio proxy can't serve remote MCP clients. To expose it over the LAN
+(used by the LiteLLM gateway on Unraid Tower as its unified MCP point), wrap it
+with [`mcp-proxy`](https://github.com/sparfenyuk/mcp-proxy) (streamable-HTTP +
+SSE):
+
+```bash
+npm i -g mcp-proxy
+./mcp-bridge.sh gws        # -> 0.0.0.0:9602/mcp (+ /sse), X-API-Key auth
+```
+
+`mcp-bridge.sh` maps `jina -> 9601, gws -> 9602, linear -> 9603, slack -> 9604,
+telegram -> 9605, ebay -> 9606, fourget -> 9607` and picks the shared
+`X-API-Key` from `MCP_BRIDGE_KEY` (falls back to SSM `/spark/mcp-bridge/api-key`
+via `ssme`).
+
+Spark runs it as systemd **user** template services (enabled per server):
+
+```bash
+# install (unit in deployment/mcp-bridge@.service)
+install -D -m 644 deployment/mcp-bridge@.service ~/.config/systemd/user/
+systemctl --user enable --now mcp-bridge@gws.service   # repeat per server
+systemctl --user status 'mcp-bridge@*'
+```
+
+Verified end-to-end from Tower (2026-08-20): full MCP handshake +
+`tools/list`/`tools/call` through `http://192.168.86.48:96xx/mcp`.
+
+---
+
 ## License
 
 MIT

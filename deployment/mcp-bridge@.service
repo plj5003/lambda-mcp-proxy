@@ -1,0 +1,28 @@
+[Unit]
+Description=MCP HTTP bridge for %i (stdio lambda-mcp-proxy -> streamable-HTTP/SSE for LiteLLM)
+Documentation=file:///home/spark/repo/lambda-mcp-proxy/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# The script resolves MCP_BRIDGE_KEY from SSM at runtime (ssme), so no
+# EnvironmentFile is needed and there is no chicken-and-egg with systemd's
+# pre-ExecStartPre file loading. The service is fully read-only.
+ExecStart=/usr/bin/bash /home/spark/repo/lambda-mcp-proxy/mcp-bridge.sh %i
+# PATH must include ~/.local/bin (node, mcp-proxy, mcp-lambda-proxy, ssme, aws)
+# so systemd's sanitized PATH still resolves everything.
+Environment=PATH=/home/spark/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=AWS_REGION=us-east-1
+Environment=AWS_PROFILE=default
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
